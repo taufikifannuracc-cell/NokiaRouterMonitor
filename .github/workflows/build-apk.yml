@@ -36,6 +36,24 @@ jobs:
         run: |
           unzip -q NokiaRouterMonitor-v0.2-Inspector-Source.zip -d source
 
+      
+      - name: Fix Java Kotlin JVM target
+        working-directory: source/NokiaRouterMonitor-v0.2
+        run: |
+          cat >> app/build.gradle.kts <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+
+
       - name: Build APK
         working-directory: source/NokiaRouterMonitor-v0.2
         run: gradle assembleDebug
